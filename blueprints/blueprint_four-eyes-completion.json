@@ -1,0 +1,480 @@
+{
+  "WorkflowBlueprint": {
+    "uuid": "c74084fc-fb4d-44fb-8d53-871804cba9fd",
+    "name": "Four-eyes review before event completion",
+    "description": "[event-tag-before-save] Only a different account may record a local review decision. Require local approval before adding workflow:state=\"complete\".",
+    "timestamp": "1798008646",
+    "data": [
+      {
+        "id": 1,
+        "name": "IF :: Generic",
+        "data": {
+          "indexed_params": {
+            "hash_path": "EventTag.name_lower",
+            "operator": "in_or",
+            "value_list": [
+              "workflow:four-eyes=\"approved\"",
+              "workflow:four-eyes=\"changes-requested\""
+            ]
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "bdabfc3a009541769e432a5",
+          "module_type": "logic",
+          "id": "generic-if",
+          "name": "IF :: Generic",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-if block-type-logic",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": []
+          }
+        },
+        "outputs": {
+          "output_1": {
+            "connections": [
+              {
+                "node": "2",
+                "output": "input_1"
+              }
+            ]
+          },
+          "output_2": {
+            "connections": [
+              {
+                "node": "6",
+                "output": "input_1"
+              }
+            ]
+          }
+        },
+        "pos_x": 0,
+        "pos_y": 485
+      },
+      {
+        "id": 2,
+        "name": "IF :: Generic",
+        "data": {
+          "indexed_params": {
+            "hash_path": "EventTag.locality",
+            "operator": "equals",
+            "value": "local"
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "97840b62fd07475cae53708",
+          "module_type": "logic",
+          "id": "generic-if",
+          "name": "IF :: Generic",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-if block-type-logic",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "1",
+                "input": "output_1"
+              }
+            ]
+          }
+        },
+        "outputs": {
+          "output_1": {
+            "connections": [
+              {
+                "node": "3",
+                "output": "input_1"
+              }
+            ]
+          },
+          "output_2": {
+            "connections": [
+              {
+                "node": "4",
+                "output": "input_1"
+              }
+            ]
+          }
+        },
+        "pos_x": 475,
+        "pos_y": 0
+      },
+      {
+        "id": 3,
+        "name": "IF :: Generic",
+        "data": {
+          "indexed_params": {
+            "hash_path": "Event.initiator",
+            "operator": "equals",
+            "value": "different"
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "e7d94c38256f4246a26e8ab",
+          "module_type": "logic",
+          "id": "generic-if",
+          "name": "IF :: Generic",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-if block-type-logic",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "2",
+                "input": "output_1"
+              }
+            ]
+          }
+        },
+        "outputs": {
+          "output_1": {
+            "connections": []
+          },
+          "output_2": {
+            "connections": [
+              {
+                "node": "5",
+                "output": "input_1"
+              }
+            ]
+          }
+        },
+        "pos_x": 950,
+        "pos_y": 0
+      },
+      {
+        "id": 4,
+        "name": "Stop execution",
+        "data": {
+          "indexed_params": {
+            "message": "Record the review decision as a local event tag."
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "8b27784552bc44c3acf48d3",
+          "module_type": "action",
+          "id": "stop-execution",
+          "name": "Stop execution",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-default",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "2",
+                "input": "output_2"
+              }
+            ]
+          }
+        },
+        "outputs": {},
+        "pos_x": 950,
+        "pos_y": 485
+      },
+      {
+        "id": 5,
+        "name": "Stop execution",
+        "data": {
+          "indexed_params": {
+            "message": "A known account other than the event creator must record the review decision."
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "bbe6fc879a5645adaa11b16",
+          "module_type": "action",
+          "id": "stop-execution",
+          "name": "Stop execution",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-default",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "3",
+                "input": "output_2"
+              }
+            ]
+          }
+        },
+        "outputs": {},
+        "pos_x": 1425,
+        "pos_y": 0
+      },
+      {
+        "id": 6,
+        "name": "IF :: Generic",
+        "data": {
+          "indexed_params": {
+            "hash_path": "EventTag.name_lower",
+            "operator": "equals",
+            "value": "workflow:state=\"complete\""
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "c448f5c59c1640e3bce56cf",
+          "module_type": "logic",
+          "id": "generic-if",
+          "name": "IF :: Generic",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-if block-type-logic",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "1",
+                "input": "output_2"
+              }
+            ]
+          }
+        },
+        "outputs": {
+          "output_1": {
+            "connections": [
+              {
+                "node": "7",
+                "output": "input_1"
+              }
+            ]
+          },
+          "output_2": {
+            "connections": []
+          }
+        },
+        "pos_x": 475,
+        "pos_y": 970
+      },
+      {
+        "id": 7,
+        "name": "IF :: Generic",
+        "data": {
+          "indexed_params": {
+            "hash_path": "Event.local_tags.{n}",
+            "operator": "in",
+            "value": "workflow:four-eyes=\"approved\""
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "cfe8971ba1d24dba8d37087",
+          "module_type": "logic",
+          "id": "generic-if",
+          "name": "IF :: Generic",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-if block-type-logic",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "6",
+                "input": "output_1"
+              }
+            ]
+          }
+        },
+        "outputs": {
+          "output_1": {
+            "connections": [
+              {
+                "node": "8",
+                "output": "input_1"
+              }
+            ]
+          },
+          "output_2": {
+            "connections": [
+              {
+                "node": "9",
+                "output": "input_1"
+              }
+            ]
+          }
+        },
+        "pos_x": 950,
+        "pos_y": 970
+      },
+      {
+        "id": 8,
+        "name": "IF :: Generic",
+        "data": {
+          "indexed_params": {
+            "hash_path": "Event.local_tags.{n}",
+            "operator": "in_or",
+            "value_list": [
+              "workflow:four-eyes=\"requested\"",
+              "workflow:four-eyes=\"changes-requested\""
+            ]
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "a227d1ed6f38437d93dedd7",
+          "module_type": "logic",
+          "id": "generic-if",
+          "name": "IF :: Generic",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-if block-type-logic",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "7",
+                "input": "output_1"
+              }
+            ]
+          }
+        },
+        "outputs": {
+          "output_1": {
+            "connections": [
+              {
+                "node": "10",
+                "output": "input_1"
+              }
+            ]
+          },
+          "output_2": {
+            "connections": []
+          }
+        },
+        "pos_x": 1425,
+        "pos_y": 970
+      },
+      {
+        "id": 9,
+        "name": "Stop execution",
+        "data": {
+          "indexed_params": {
+            "message": "A local four-eyes approval is required."
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "1b71b210365a49bb8615e24",
+          "module_type": "action",
+          "id": "stop-execution",
+          "name": "Stop execution",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-default",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "7",
+                "input": "output_2"
+              }
+            ]
+          }
+        },
+        "outputs": {},
+        "pos_x": 1425,
+        "pos_y": 1455
+      },
+      {
+        "id": 10,
+        "name": "Stop execution",
+        "data": {
+          "indexed_params": {
+            "message": "Resolve the outstanding review request or requested changes first."
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "fafa99f7febe4c71b4d9aa4",
+          "module_type": "action",
+          "id": "stop-execution",
+          "name": "Stop execution",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-default",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "8",
+                "input": "output_1"
+              }
+            ]
+          }
+        },
+        "outputs": {},
+        "pos_x": 1900,
+        "pos_y": 970
+      }
+    ]
+  }
+}
