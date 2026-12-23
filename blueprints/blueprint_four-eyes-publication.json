@@ -1,0 +1,189 @@
+{
+  "WorkflowBlueprint": {
+    "uuid": "c9c3a885-2d3e-4742-9ae5-327f7879f92a",
+    "name": "Require local four-eyes approval at publication",
+    "description": "[event-publish] Stop publication without a local four-eyes approval or with a pending review. Use with separate reviewer identity controls.",
+    "timestamp": "1798008646",
+    "data": [
+      {
+        "id": 1,
+        "name": "IF :: Generic",
+        "data": {
+          "indexed_params": {
+            "hash_path": "Event.Tag.{n}[local=1].name",
+            "operator": "in",
+            "value": "workflow:four-eyes=\"approved\""
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "95fe98a5caa546b6aacf11b",
+          "module_type": "logic",
+          "id": "generic-if",
+          "name": "IF :: Generic",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-if block-type-logic",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": []
+          }
+        },
+        "outputs": {
+          "output_1": {
+            "connections": [
+              {
+                "node": "2",
+                "output": "input_1"
+              }
+            ]
+          },
+          "output_2": {
+            "connections": [
+              {
+                "node": "3",
+                "output": "input_1"
+              }
+            ]
+          }
+        },
+        "pos_x": 0,
+        "pos_y": 0
+      },
+      {
+        "id": 2,
+        "name": "IF :: Generic",
+        "data": {
+          "indexed_params": {
+            "hash_path": "Event.Tag.{n}[local=1].name",
+            "operator": "in_or",
+            "value_list": [
+              "workflow:four-eyes=\"requested\"",
+              "workflow:four-eyes=\"changes-requested\""
+            ]
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "996cd09280bf441186508b5",
+          "module_type": "logic",
+          "id": "generic-if",
+          "name": "IF :: Generic",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-if block-type-logic",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "1",
+                "input": "output_1"
+              }
+            ]
+          }
+        },
+        "outputs": {
+          "output_1": {
+            "connections": [
+              {
+                "node": "4",
+                "output": "input_1"
+              }
+            ]
+          },
+          "output_2": {
+            "connections": []
+          }
+        },
+        "pos_x": 475,
+        "pos_y": 0
+      },
+      {
+        "id": 3,
+        "name": "Stop execution",
+        "data": {
+          "indexed_params": {
+            "message": "A local four-eyes approval is required."
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "20874032c59744deadb599d",
+          "module_type": "action",
+          "id": "stop-execution",
+          "name": "Stop execution",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-default",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "1",
+                "input": "output_2"
+              }
+            ]
+          }
+        },
+        "outputs": {},
+        "pos_x": 475,
+        "pos_y": 485
+      },
+      {
+        "id": 4,
+        "name": "Stop execution",
+        "data": {
+          "indexed_params": {
+            "message": "Resolve the outstanding review request or requested changes first."
+          },
+          "saved_filters": {
+            "selector": "",
+            "value": "",
+            "operator": "",
+            "path": ""
+          },
+          "node_uid": "6874dd22eb1b4e0aba9cd0e",
+          "module_type": "action",
+          "id": "stop-execution",
+          "name": "Stop execution",
+          "multiple_output_connection": false,
+          "previous_module_version": "?",
+          "module_version": "0.2"
+        },
+        "class": "block-type-default",
+        "typenode": false,
+        "inputs": {
+          "input_1": {
+            "connections": [
+              {
+                "node": "2",
+                "input": "output_1"
+              }
+            ]
+          }
+        },
+        "outputs": {},
+        "pos_x": 950,
+        "pos_y": 0
+      }
+    ]
+  }
+}
